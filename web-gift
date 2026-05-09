@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>母亲节快乐</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(180deg, #fff7f7 0%, #ffe8ee 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #333;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      position: relative;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .flower {
+      font-size: 38px;
+      margin-bottom: 18px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 18px;
+      color: #d85b7f;
+      font-weight: 700;
+    }
+
+    .text {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #555;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 15px;
+      color: #888;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(216,91,127,0.18);
+      animation: rise linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="flower">🌷</div>
+    <h1>妈妈，母亲节快乐</h1>
+
+    <div class="text">
+      谢谢你这么多年一直在我身后。<br><br>
+      小时候觉得你什么都会，<br>
+      长大后才知道，<br>
+      原来是你把所有辛苦都藏起来了。<br><br>
+      希望你以后多开心一点，
+      少操心一点，
+      身体健康，天天顺利。<br><br>
+      爱你。
+    </div>
+
+    <div class="footer">
+      —— 你的孩子
+    </div>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 14) + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 9000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
